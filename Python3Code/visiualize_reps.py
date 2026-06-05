@@ -33,7 +33,7 @@ from scipy.signal import find_peaks, savgol_filter
 from dtaidistance import dtw
 
 # ── Configuration ──────────────────────────────────────────────────────────────
-EXERCISE     = 'row'
+EXERCISE     = 'lat_pull'   # change to 'row' or your exercise name
 
 BASE_DIR     = Path(__file__).parent / f'datasets/{EXERCISE}'
 ROUND        = 4
@@ -63,7 +63,7 @@ SIGNALS = [
 # Segmentation: use smoothed gravity-x or gyroscope-x magnitude to find rep peaks
 SEG_FILE   = 'Orientation.csv'
 SEG_COL    = 'yaw'
-SMOOTH_WIN = 50    # Savitzky-Golay window (samples); increase if over-segmenting
+SMOOTH_WIN = 70    # Savitzky-Golay window (samples); increase if over-segmenting
 SMOOTH_POL = 3
 
 # Colour palette per participant (extend if needed)

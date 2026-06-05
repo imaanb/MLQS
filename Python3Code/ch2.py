@@ -19,9 +19,9 @@ import copy
 import os
 
 # ── Session identifiers ────────────────────────────────────
-subject    = 'richard' 
+subject    = 'imaan' 
 exercise   = 'row'
-round_num  = 4
+round_num  = 1
 
 DATASET_PATH = Path(__file__).parent / f'datasets/{exercise}/{subject}/{round_num}'
 RESULT_PATH  = Path(__file__).parent  / 'intermediate_datafiles'
@@ -53,7 +53,7 @@ def make_labels_csv(dataset_path: Path) -> None:
         print(f'labels.csv already exists at {label_file}, skipping generation.')
         return
 
-    sensor_files = ['Gravity.csv', 'Gyroscope.csv', 'Magnetometer.csv']
+    sensor_files = ['Gravity.csv', 'Gyroscope.csv', 'Magnetometer.csv', "Orientation.csv"]
     all_times = []
     for fname in sensor_files:
         fpath = dataset_path / fname
@@ -117,14 +117,15 @@ for ms in GRANULARITIES:
     DataViz.plot_dataset_boxplot(
         dataset,
         ['grav_x', 'grav_y', 'grav_z', 'gyr_x', 'gyr_y', 'gyr_z', 'mag_x', 'mag_y', 'mag_z', 'orient_qy', 'orient_qx', 'orient_yaw', 'orient_qw', 'orient_qz', 'orient_roll', 'orient_pitch']
-    )
+    ,     figsize=(12, 5), participant=subject, exercise=exercise, round=round_num
+)
     print(dataset.columns)
     # Time-series overview of all signals + label
     DataViz.plot_dataset(
     dataset,
     ['grav_', 'gyr_', 'mag_', 'orient_'],
     ['like',  'like', 'like', 'like'],
-    ['line',  'line', 'line', 'line']
+    ['line',  'line', 'line', 'line'], 
 
 )
 
